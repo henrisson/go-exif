@@ -7,9 +7,9 @@ import (
 
 	"encoding/binary"
 
-	"github.com/dsoprea/go-logging"
+	log "github.com/dsoprea/go-logging"
 
-	"github.com/dsoprea/go-exif/v3/common"
+	exifcommon "github.com/dsoprea/go-exif/v3/common"
 )
 
 const (
@@ -223,6 +223,11 @@ func (ibe *IfdByteEncoder) encodeTagToBytes(ib *IfdBuilder, bt *BuilderTag, bw *
 		effectiveType := bt.typeId
 		if bt.typeId == exifcommon.TypeUndefined {
 			effectiveType = exifcommon.TypeByte
+		}
+
+		// See https://github.com/dsoprea/go-exif/issues/75
+		if bt.tagId == 0xa301 {
+			effectiveType = exifcommon.TypeLong
 		}
 
 		// It's a non-unknown value.Calculate the count of values of

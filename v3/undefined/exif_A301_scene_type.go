@@ -5,9 +5,9 @@ import (
 
 	"encoding/binary"
 
-	"github.com/dsoprea/go-logging"
+	log "github.com/dsoprea/go-logging"
 
-	"github.com/dsoprea/go-exif/v3/common"
+	exifcommon "github.com/dsoprea/go-exif/v3/common"
 )
 
 type TagExifA301SceneType uint32
@@ -36,7 +36,7 @@ func (CodecExifA301SceneType) Encode(value interface{}, byteOrder binary.ByteOrd
 
 	st, ok := value.(TagExifA301SceneType)
 	if ok == false {
-		log.Panicf("can only encode a TagExif9101ComponentsConfiguration")
+		log.Panicf("can only encode a TagExifA301SceneType")
 	}
 
 	ve := exifcommon.NewValueEncoder(byteOrder)
